@@ -1,0 +1,55 @@
+services:
+  spark-etl:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    env_file:
+      - .env
+    working_dir: /opt/project
+    volumes:
+      - .:/opt/project
+      - spark_ivy:/root/.ivy2
+    profiles:
+      - manual
+    command: ["bash"]
+
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    env_file:
+      - .env
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/airflow/dags
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Africa/Johannesburg
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      PYTHONPATH: /opt/project
+    working_dir: /opt/project
+    volumes:
+      - .:/opt/project
+      - airflow_data:/opt/airflow
+      - airflow_ivy:/home/airflow/.ivy2
+    ports:
+      - "8080:8080"
+    command: >
+      bash -lc '
+      airflow db migrate &&
+      (airflow users create
+        --username "$${AIRFLOW_ADMIN_USER}"
+        --password "$${AIRFLOW_ADMIN_PASSWORD}"
+        --firstname BigData
+        --lastname Admin
+        --role Admin
+        --email "$${AIRFLOW_ADMIN_EMAIL}" || true);
+      airflow scheduler &
+      exec airflow webserver --port 8080
+      '
+    restart: unless-stopped
+
+volumes:
+  airflow_data:
+  spark_ivy:
+  airflow_ivy:

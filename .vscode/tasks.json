@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ETL: Test Bronze",
+      "type": "shell",
+      "command": "make test",
+      "problemMatcher": []
+    },
+    {
+      "label": "ETL: Bronze to Silver",
+      "type": "shell",
+      "command": "make silver",
+      "problemMatcher": []
+    },
+    {
+      "label": "ETL: Silver to Gold",
+      "type": "shell",
+      "command": "make gold",
+      "problemMatcher": []
+    },
+    {
+      "label": "ETL: Run All",
+      "type": "shell",
+      "command": "make etl",
+      "problemMatcher": []
+    },
+    {
+      "label": "Airflow: Start",
+      "type": "shell",
+      "command": "make airflow",
+      "problemMatcher": []
+    },
+    {
+      "label": "Airflow: Logs",
+      "type": "shell",
+      "command": "make logs",
+      "problemMatcher": []
+    }
+  ]
+}

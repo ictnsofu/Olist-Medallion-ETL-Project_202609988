@@ -1,0 +1,11 @@
+# OPTIONAL SIMPLE SCHEDULER: WSL cron
+#
+# 1. Run:
+#      crontab -e
+#
+# 2. Add a line like this (adjust the project path):
+#      0 2 * * * cd /home/YOUR_USER/olist-wsl-azure-etl && /usr/bin/bash scripts/run_etl.sh >> logs/cron-etl.log 2>&1
+#
+# This means: run the full ETL every day at 02:00.
+#
+# Important: WSL and Docker Desktop must be running at that time.
